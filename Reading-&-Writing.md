@@ -25,7 +25,29 @@ This is where `nstructjs.write_scripts()` comes in: If you look at its output, y
 Here's a simple example of generating a file, with included STRUCT scripts:
 
     var data = [];
-    nstructjs.
+    var scripts = nstructjs.write_scripts()
+    nstructjs.binpack.pack_string(data, scripts);
+    nstructjs.manager.write_object(anObject);
+    
 ## Reading saved STRUCT scripts
 
-How do you load 
+Continuing the example above, we need to load a file with the STRUCT scripts saved in that file.  To do so,
+we have to create our own instance of nstructjs.STRUCT (the class of nstructjs.manager):
+    
+    var load_manager = new nstructjs.STRUCT();
+
+And then feed it the saved scripts buffer:
+
+    //again, feed previously written data
+    data = new DataView(new Uint8Array(data).buffer);
+    
+    //create unpack context
+    var uctx = new nstructjs.binpack.unpack_ctx();
+    var scripts = nstructjs.binpack.unpack_string(data, uctx);
+    
+    load_manager.parse_structs(scripts);
+
+We can now use load_manager to read the rest of our file:
+
+`    var anObject2 = load_manager.read_object(data, anObject.constructor, uctx);`
+
