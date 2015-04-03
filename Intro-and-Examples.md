@@ -46,6 +46,32 @@ As you can see, this has the name of our class as well as a module prefix (which
 
 `        "    c : int | obj.c.uuid;", //store an integer ID for this.c instead of actual object`
 
-This is an example of a "helper script", a line of JS code tells STRUCT how to serialize a given object method.  In this case, we want to save the integer UUID of a referenced object.  We can, however, save the whole object (so long as it's constructor is registered with STRUCT):
+The code right of | is a "helper script", a line of JS code that tells STRUCT how to serialize a given object method.  In this case, we want to save the integer UUID of a referenced object (note that 'obj' represents the a SomeClass instance's 'this').  
+
+We can still save the whole object if we want, so long as it's constructor is registered with STRUCT):
 
 `        "    d : SomeOtherClass;", //store full object`
+
+# Arrays
+
+If we want to save an array, we can use:
+
+`       "  some_array : array(SomeType);"`
+
+What if we want to transform the items in the array?  STRUCT provides a simple map mechanism for that:
+
+`       " some_array : array(item, SomeType) | [do something with item];"`
+
+The helper JS code will be called once for each item in some_array, rather than once.  If, however, you want the helper code to only be executed once (for the whole array), simply emit the first argument:
+
+`       "  some_array : array(SomeType) | [do something with obj.some_array];"`
+
+# Abstract Classes
+
+What if you don't know the exact class of a property?  In that case, you use the abstract keyword:
+
+`       "  some_property : abstract(SomeBaseClass);"`
+
+This tells STRUCT that some_property may be a subclass of SomeBaseClass.  Since STRUCT is designed to be very compact, objects are normally saved without any sort of type information; the abstract keyword simply tells STRUCT to write a type ID before some_property.
+
+# Writing Files
