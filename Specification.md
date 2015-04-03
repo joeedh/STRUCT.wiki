@@ -73,6 +73,6 @@ To write an array:
  1. Write a 32-bit signed integer representing array length
  2. Write each array item according to STRUCT type rules.
 
-
-
+## Iter
+The Iter type is written identically to Array, but relaxes the requirement for direct, contiguous arrays for whatever iterator protocol is appropriate for the language (which differs between ES5.1 and ES6).
 
