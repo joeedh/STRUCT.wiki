@@ -5,7 +5,8 @@ The API for serializing a STRUCT-registered class instance is straightforward en
 
 The API for reading files is slightly different.  Let's have STRUCT read the data it just wrote:
 
-    data = new DataView(new Uint8Array(data).buffer); //STRUCT reads from DataViews, but writes to simple arrays
+    data = new DataView(new Uint8Array(data).buffer); 
+    //STRUCT reads from DataViews, but writes to simple arrays
     var anObject2 = nstructjs.manager.read_object(data, anObject.constructor);
 
 # Handling data structure changes
