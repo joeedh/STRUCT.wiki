@@ -19,7 +19,8 @@ To save space, the 'abstract' keyword does not store the full type of an object,
 
 This is where `nstructjs.write_scripts()` comes in: If you look at its output, you'll see something like this:
 
-`    mymodule.SomeClass id=1 {`
+    mymodule.SomeClass id=1 {
+    }
 
 ### File Writing Example
 Here's a simple example of generating a file, with included STRUCT scripts:
