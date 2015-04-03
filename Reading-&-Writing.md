@@ -17,7 +17,7 @@ STRUCT has facilities to handle changes in data structures.  The basic idea is t
 
 To save space, the 'abstract' keyword does not store the full type of an object, instead it stores an integer ID reference to that object's type within the STRUCT system.  These IDs are assigned by a simple incrementer; thus, any changes to the _order_ of STRUCT registrations will change extant IDs.
 
-This is where `nstructjs.write_scripts()` comes in: If you look at its output, you'll see something like this:
+This is where `nstructjs.write_scripts()` comes in: If you look at its output, you'll see stuff like this:
 
     mymodule.SomeClass id=1 {
     }
