@@ -57,7 +57,7 @@ Next, we read the scripts definition string:
 
 And then we feed it to load_manager.
 
-    load_manager.parse_structs(scripts);
+`    load_manager.parse_structs(scripts);`
 
 We can now use load_manager to read the rest of our file:
 
