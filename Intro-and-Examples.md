@@ -39,9 +39,9 @@ Here's a simple example of using STRUCT:
 There are two things going on here.  The [].join("\n") stores the actual struct script, while the fromSTRUCT method is used by STRUCT when building a new instance from file.  fromSTRUCT takes a single argument, "reader," which is a function that "fills in" a new instance of SomeClass with the properties defined in the STRUCT script.
 
 Now let's look at the STRUCT script itself:
-        "mymodule.SomeClass {",
+`        "mymodule.SomeClass {",`
 As you can see, this has the name of our class as well as a module prefix (which is optional).  The next three lines are self-explanatory; things get interesting on line four:
-        "    c : int | obj.c.uuid;", //store an integer ID for this.c instead of actual object
+`        "    c : int | obj.c.uuid;", //store an integer ID for this.c instead of actual object`
 
 This is an example of a "helper script", a line of JS code tells STRUCT how to serialize a given object method.  In this case, we want to save the integer UUID of a referenced object.  We can, however, save the whole object (so long as it's constructor is registered with STRUCT):
-        "    d : SomeOtherClass;", //store full object
+`        "    d : SomeOtherClass;", //store full object`
