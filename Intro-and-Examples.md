@@ -73,5 +73,3 @@ What if you don't know the exact class of a property?  In that case, you use the
 `       "  some_property : abstract(SomeBaseClass);"`
 
 This tells STRUCT that some_property may be a subclass of SomeBaseClass.  Since STRUCT is designed to be very compact, objects are normally saved without any sort of type information; the abstract keyword simply tells STRUCT to write a type ID before some_property.
-
-# Writing Files
