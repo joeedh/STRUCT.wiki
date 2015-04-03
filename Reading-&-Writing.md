@@ -15,7 +15,7 @@ The API for reading files is slightly different.  Let's have STRUCT read the dat
 
 STRUCT has facilities to handle changes in data structures.  The basic idea is to save a copy of the STRUCT scripts used to generate a given file inside that file.  This is done by called `nstructjs.write_scripts()`.  Note that **you must generate the copies this way,** or else the abstract keyword will not work.
 
-It is highly recommended that you do this, at least if you wish to use the 'abstract' keyword.  To save space, the 'abstract' keyword does not store the full type of an object, instead it stores an integer ID reference to that object's type within the STRUCT system.  These IDs are assigned by a simple incrementer; thus, any changes to the _order_ of STRUCT registrations will change extant IDs.
+To save space, the 'abstract' keyword does not store the full type of an object, instead it stores an integer ID reference to that object's type within the STRUCT system.  These IDs are assigned by a simple incrementer; thus, any changes to the _order_ of STRUCT registrations will change extant IDs.
 
 This is where `nstructjs.write_scripts()` comes in: If you look at its output, you'll see something like this:
 
