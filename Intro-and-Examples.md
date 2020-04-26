@@ -10,38 +10,41 @@ Unlike ProtoBuf, STRUCT is designed to serialize and deserialize existing JS obj
 
 Here's a simple example of using STRUCT:
 
-class SomeClass {
-  constructor(an_object_reference)
-       this.a = 0;
-       this.b = "a string";
-       this.c = an_object_reference;
-       this.d = new SomeOtherClass();
-       this.e = true;
-       this.f = 1.23432;
-    }
-  
-    loadSTRUCT(reader) {
-      reader(this);
-      //if you wanted to include parent class's loadSTRUCT, 
-      //call super.loadSTRUCT here *after reader has been called*
+    class SomeClass {
+      constructor(an_object_reference)
+           this.a = 0;
+           this.b = "a string";
+           this.c = an_object_reference;
+           this.d = new SomeOtherClass();
+           this.e = true;
+           this.f = 1.23432;
+        }
       
-       //turn integer id back into object reference
-       ret.c = lookup_object_from_uuid(ret.c);
+        loadSTRUCT(reader) {
+          reader(this);
+          //if you wanted to include parent class's loadSTRUCT, 
+          //call super.loadSTRUCT here *after reader has been called*
+          
+           //turn integer id back into object reference
+           ret.c = lookup_object_from_uuid(ret.c);
+        }
     }
-}
 
-SomeClass.STRUCT = `
-  mymodule.SomeClass {
-    a : int;
-    b : string;
-    c : int | obj.c.uuid;
-    d : SomeOtherClass;
-    e : bool;
-    f : float;
-  }
-`;
+    SomeClass.STRUCT = '
+      mymodule.SomeClass {
+        a : int;
+        b : string;
+        c : int | obj.c.uuid;
+        d : SomeOtherClass;
+        e : bool;
+        f : float;
+      }
+    ';
 
-nstructjs.manager.add_class(SomeClass);
+    nstructjs.manager.add_class(SomeClass);
+
+
+
 
 Let's look at the STRUCT script:
 
