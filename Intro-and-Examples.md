@@ -10,39 +10,44 @@ Unlike ProtoBuf, STRUCT is designed to serialize and deserialize existing JS obj
 
 Here's a simple example of using STRUCT:
 
-    function SomeClass(an_object_reference) {
+class SomeClass {
+  constructor(an_object_reference)
        this.a = 0;
        this.b = "a string";
        this.c = an_object_reference;
        this.d = new SomeOtherClass();
+       this.e = true;
+       this.f = 1.23432;
     }
-    SomeClass.fromSTRUCT = [
-        "mymodule.SomeClass {",
-        "    a : int;",
-        "    b : string;",
-        "    c : int | obj.c.uuid;", //store an integer ID for this.c instead of actual object
-        "    d : SomeOtherClass;", //store full object
-        "}
-    ].join("\n");
-    SomeClass.fromSTRUCT = function(reader) {
-       var ret = new SomeClass();
-    
-       reader(ret);
-    
+  
+    loadSTRUCT(reader) {
+      reader(this);
+      //if you wanted to include parent class's loadSTRUCT, 
+      //call super.loadSTRUCT here *after reader has been called*
+      
        //turn integer id back into object reference
        ret.c = lookup_object_from_uuid(ret.c);
-    
-       return ret;
     }
-    nstructjs.manager.add_class(SomeClass);
+}
 
-There are two things going on here.  The [].join("\n") stores the actual struct script, while the fromSTRUCT method is used by STRUCT when building a new instance from file.  fromSTRUCT takes a single argument, "reader," which is a function that "fills in" a new instance of SomeClass with the properties defined in the STRUCT script.
+SomeClass.STRUCT = `
+  mymodule.SomeClass {
+    a : int;
+    b : string;
+    c : int | obj.c.uuid;
+    d : SomeOtherClass;
+    e : bool;
+    f : float;
+  }
+`;
 
-Now let's look at the STRUCT script itself:
+nstructjs.manager.add_class(SomeClass);
+
+Let's look at the STRUCT script:
 
 `        "mymodule.SomeClass {",`
 
-As you can see, this has the name of our class as well as a module prefix (which is optional).  The next three lines are self-explanatory; things get interesting on line four:
+This has the name of our class as well as a module prefix (which is optional).  The next three lines are self-explanatory; things get interesting on line four:
 
 `        "    c : int | obj.c.uuid;", //store an integer ID for this.c instead of actual object`
 
