@@ -10,7 +10,8 @@
 
     type=>  int
             float
-            int
+            bool
+            byte
             double
             short
             string
@@ -38,6 +39,13 @@ Data shall be written in network (big) byte order.
 ## Type definitions
 ### int 
 The 'int' type is defined to be a signed 32-bit integer
+
+## byte
+The 'byte' type is defined to be an unsigned 8-bit integer.
+
+## bool
+The 'bool' type is defined to be an unsigned 8-bit integer.
+Is cast to a boolean when read from file.
 
 ### float
 The 'float' type is defined to be a signed 32-bit float
