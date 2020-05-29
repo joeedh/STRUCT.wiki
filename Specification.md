@@ -8,7 +8,7 @@
     header => ID {
               ID 'id' = NUMBER {
 
-    type=>  int
+    type => int
             float
             bool
             byte
@@ -22,6 +22,7 @@
             array(ITERNAME, TYPE)
             iter(TYPE)
             iter(ITERNAME, TYPE)
+            iterkeys(ITERNAME, TYPE)
 
     field => ID : TYPE
              ID : TYPE | JSCODE
@@ -83,4 +84,12 @@ To write an array:
 
 ## Iter
 The Iter type is written identically to Array, but relaxes the requirement for direct, contiguous arrays for whatever iterator protocol is appropriate for the language (which differs between ES5.1 and ES6).
+
+## IterKeys
+The IterKeys iterates over an object's own keys (using a for-in loop).  Like array and iter it takes 
+an optional iter key argument.
+
+Example:
+
+    object : iterkeys(e, Something) | this.object[e].getSomething();
 
