@@ -21,7 +21,23 @@ Here's a simple example of using STRUCT:
            this.e = true;
            this.f = 1.23432;
         }
-      
+        
+        /*
+          Optional method to allocate a new instance.
+
+          reader is the exact same continuation that's 
+          passed to loadSTRUCT, try not to use it
+          (it's necassary for typed arrays to work 
+           properly with nstructjs).
+
+          Note that the return value's .loadSTRUCT method 
+          is still called, though the
+          call to reader inside of it will be ignored
+         */
+        static newSTRUCT(reader) {
+            return new SomeClass();
+        }
+
         loadSTRUCT(reader) {
           reader(this);
           //if you wanted to include parent class's loadSTRUCT, 
