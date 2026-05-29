@@ -1,3 +1,7 @@
+> ⚠️ **DEPRECATED** — This wiki is no longer maintained. The current documentation lives in
+> [`/documentation`](https://github.com/joeedh/STRUCT/tree/master/documentation).
+> See the equivalent page: [documentation/JSON.md](https://github.com/joeedh/STRUCT/blob/master/documentation/JSON.md).
+
 STRUCT can save in JSON in addition to binary.
 
 = Example =

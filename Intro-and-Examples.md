@@ -1,3 +1,7 @@
+> ⚠️ **DEPRECATED** — This wiki is no longer maintained. The current documentation lives in
+> [`/documentation`](https://github.com/joeedh/STRUCT/tree/master/documentation).
+> See the equivalent page: [documentation/Intro-and-Examples.md](https://github.com/joeedh/STRUCT/blob/master/documentation/Intro-and-Examples.md).
+
 # Introduction
 
 [STRUCT](@STRUCT) is a ProtoBuf-like binary serialization system for JavaScript.  Developed for production use, it minimizes both storage space and object creation (the source of virtually all performance problems in JS).  The original use case was implementing undo, which required a fast method of writing the application state into a memory file.

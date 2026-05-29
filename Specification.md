@@ -1,3 +1,7 @@
+> ⚠️ **DEPRECATED** — This wiki is no longer maintained. The current documentation lives in
+> [`/documentation`](https://github.com/joeedh/STRUCT/tree/master/documentation).
+> See the equivalent page: [documentation/Specification.md](https://github.com/joeedh/STRUCT/blob/master/documentation/Specification.md).
+
 # Terminology
 
 # Grammar

@@ -1,3 +1,7 @@
+> ⚠️ **DEPRECATED** — This wiki is no longer maintained. The current documentation lives in
+> [`/documentation`](https://github.com/joeedh/STRUCT/tree/master/documentation).
+> See the equivalent page: [documentation/Reading-And-Writing.md](https://github.com/joeedh/STRUCT/blob/master/documentation/Reading-And-Writing.md).
+
 The API for serializing a STRUCT-registered class instance is straightforward enough:
 
     var data = [];
